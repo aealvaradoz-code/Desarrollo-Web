@@ -1,17 +1,578 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <title>Mi primera página web</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema de Gestión de Ventas</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #eef2f7;
+            color: #333333;
+            line-height: 1.8;
+        }
+
+        /* ENCABEZADO PRINCIPAL */
+
+        header {
+            background: linear-gradient(135deg, #102a4c, #245b91);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        header h1 {
+            font-size: 46px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0 0 15px;
+            text-shadow: 2px 3px 5px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 20px;
+            color: #e5edf7;
+            margin: 0;
+        }
+
+        /* MENU DE NAVEGACION */
+
+        nav {
+            background-color: #17365d;
+            text-align: center;
+            padding: 18px;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 10px 18px;
+            margin: 5px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #f4c542;
+            color: #17365d;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 35px;
+            margin-bottom: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            border-top: 5px solid #245b91;
+        }
+
+        /* TITULOS DESTACADOS */
+
+        h2 {
+            color: #17365d;
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #f4c542;
+        }
+
+        h3 {
+            color: #245b91;
+            font-size: 23px;
+            margin-top: 25px;
+        }
+
+        p {
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        /* SECCION INICIO */
+
+        #inicio {
+            border-top: 5px solid #f4c542;
+        }
+
+        #inicio p {
+            font-size: 18px;
+        }
+
+        /* IMAGEN */
+
+        .imagen-proyecto {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            margin: 25px auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .texto-imagen {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* SERVICIOS */
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            font-size: 17px;
+            padding: 8px;
+            margin-bottom: 8px;
+        }
+
+        li::marker {
+            color: #245b91;
+        }
+
+        /* CONTACTO */
+
+        .contacto a {
+            color: #245b91;
+            font-weight: bold;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .contacto a:hover {
+            text-decoration: underline;
+        }
+
+        /* VIDEO */
+
+        .video {
+            max-width: 700px;
+            margin: 25px auto;
+        }
+
+        .video iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            border: 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* INFORMACION ADICIONAL */
+
+        aside {
+            background-color: #dfeaf6;
+            padding: 35px;
+            margin-bottom: 30px;
+            border-left: 6px solid #245b91;
+            border-radius: 12px;
+        }
+
+        /* PIE DE PAGINA */
+
+        footer {
+            background-color: #102a4c;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            text-align: center;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        /* ADAPTACION A CELULARES */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 40px 15px;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            header p {
+                font-size: 16px;
+            }
+
+            nav a {
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+
+            section, aside {
+                padding: 22px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-    <h1>Sistema de Gestión de Ventas</h1>
+    <!-- ENCABEZADO -->
 
-    <h2>Plataforma para organizar productos,
-    clientes y registrar ventas de un negocio.</h2>
+    <header>
 
-    <h3>Desarrollado por Alexandra Esthefanía Alvarado Zapata</h3>
+        <h1>Sistema de Gestión de Ventas</h1>
+
+        <p>
+            Organización y control para pequeños negocios
+            y emprendimientos.
+        </p>
+
+    </header>
+
+
+    <!-- MENU PRINCIPAL -->
+
+    <nav aria-label="Menú principal">
+
+        <a href="#inicio">Inicio</a>
+
+        <a href="#nosotros">Quiénes Somos</a>
+
+        <a href="#servicios">Servicios o Productos</a>
+
+        <a href="#contacto">Contacto</a>
+
+    </nav>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main>
+
+
+        <!-- INICIO -->
+
+        <section id="inicio">
+
+            <h2>Bienvenidos a Nuestro Proyecto</h2>
+
+            <p>
+                Bienvenidos al Sistema de Gestión de Ventas,
+                un proyecto que tiene como finalidad facilitar
+                la organización de productos, clientes y ventas
+                de pequeños negocios y emprendimientos.
+            </p>
+
+            <p>
+                La idea principal es desarrollar una herramienta
+                sencilla que permita mantener un mejor control
+                de las actividades comerciales, organizar
+                la información y facilitar el trabajo diario
+                de quienes administran un negocio.
+            </p>
+
+            <p>
+                Mediante este proyecto buscamos demostrar
+                cómo la tecnología puede contribuir
+                a mejorar la administración de los
+                pequeños emprendimientos.
+            </p>
+
+        </section>
+
+
+        <!-- QUIENES SOMOS -->
+
+        <section id="nosotros">
+
+            <h2>Quiénes Somos</h2>
+
+            <article>
+
+                <p>
+                    El Sistema de Gestión de Ventas es un proyecto
+                    académico desarrollado con el propósito de
+                    ayudar a los pequeños negocios a organizar
+                    sus actividades comerciales de una manera
+                    más sencilla y práctica.
+                </p>
+
+                <p>
+                    Este proyecto surge de la necesidad de llevar
+                    un mejor control de los productos, clientes
+                    y ventas que se realizan diariamente.
+                    En muchos emprendimientos, los registros
+                    todavía se realizan de forma manual,
+                    lo que puede generar confusiones,
+                    pérdida de información o errores
+                    al momento de revisar las ventas.
+                </p>
+
+                <p>
+                    Por esta razón, se propone desarrollar
+                    un sistema que facilite la organización
+                    de los datos comerciales y permita
+                    mantener un registro ordenado de
+                    las actividades del negocio.
+                </p>
+
+                <p>
+                    Nuestro objetivo principal es ofrecer
+                    una herramienta que permita administrar
+                    la información de manera clara,
+                    mejorar el seguimiento de las ventas
+                    y ahorrar tiempo en los procesos diarios.
+                </p>
+
+                <p>
+                    Actualmente, el proyecto se encuentra
+                    en su etapa inicial de desarrollo.
+                    En el futuro se espera incorporar
+                    nuevas funciones relacionadas con
+                    el control de inventarios,
+                    la administración de clientes
+                    y la elaboración de reportes.
+                </p>
+
+            </article>
+
+
+            <h3>Gestión y Control de Ventas</h3>
+
+            <img
+                src="ventas.jpg"
+                alt="Ilustración de gráficos de ventas y crecimiento comercial"
+                class="imagen-proyecto">
+
+            <p class="texto-imagen">
+                Representación de la organización
+                y análisis de las ventas de un negocio.
+            </p>
+
+        </section>
+
+
+        <!-- SERVICIOS -->
+
+        <section id="servicios">
+
+            <h2>Nuestros Servicios o Productos</h2>
+
+            <p>
+                El Sistema de Gestión de Ventas
+                está pensado para ofrecer herramientas
+                que faciliten la administración
+                de pequeños negocios.
+            </p>
+
+            <h3>Principales funciones del sistema</h3>
+
+            <ul>
+
+                <li>
+                    Registro y organización de productos.
+                </li>
+
+                <li>
+                    Control de las ventas realizadas.
+                </li>
+
+                <li>
+                    Administración de información de clientes.
+                </li>
+
+                <li>
+                    Consulta de productos disponibles.
+                </li>
+
+                <li>
+                    Organización de registros comerciales.
+                </li>
+
+                <li>
+                    Control básico de inventarios.
+                </li>
+
+                <li>
+                    Consulta de información relacionada
+                    con las actividades del negocio.
+                </li>
+
+            </ul>
+
+            <p>
+                Estas funciones forman parte de la propuesta
+                del proyecto y buscan mejorar el manejo
+                de la información comercial.
+            </p>
+
+        </section>
+
+
+        <!-- CONTACTO -->
+
+        <section id="contacto" class="contacto">
+
+            <h2>Contáctanos</h2>
+
+            <p>
+                Para obtener más información
+                sobre este proyecto académico,
+                se encuentran disponibles
+                los siguientes datos de contacto.
+            </p>
+
+            <h3>Información de Contacto</h3>
+
+            <p>
+                <strong>Correo electrónico:</strong>
+
+                <a href="mailto:ae.alvaradoz@uea.edu.ec">
+                    ae.alvaradoz@uea.edu.ec
+                </a>
+            </p>
+
+            <p>
+                <strong>Teléfono:</strong>
+
+                <a href="tel:0992246617">
+                    0992246617
+                </a>
+            </p>
+
+            <p>
+                <strong>Dirección:</strong>
+                San Sebastián del Coca,
+                Orellana, Ecuador.
+            </p>
+
+            <p>
+                <strong>Redes sociales:</strong>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Facebook
+                </a>
+            </p>
+
+
+            <!-- VIDEO -->
+
+            <h3>Video sobre Gestión de Ventas</h3>
+
+            <p>
+                El siguiente video presenta información
+                relacionada con la gestión de ventas
+                y la administración comercial.
+            </p>
+
+            <div class="video">
+
+                <iframe
+                    src="https://www.youtube.com/embed/AEK4qBr7EIA?si=8SzYQaxSoSNnf5uB"
+                    title="Video sobre gestión de ventas"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMACION ADICIONAL -->
+
+        <aside>
+
+            <h2>Información Adicional</h2>
+
+            <p>
+                El Sistema de Gestión de Ventas
+                es un proyecto académico que forma
+                parte de las actividades prácticas
+                de la asignatura Desarrollo
+                de Aplicaciones Web.
+            </p>
+
+            <p>
+                Su finalidad es aplicar los conocimientos
+                adquiridos sobre HTML5 y la estructura
+                de páginas web, mediante la creación
+                de un sitio organizado y funcional.
+            </p>
+
+            <p>
+                En futuras etapas se espera continuar
+                desarrollando el proyecto e incorporar
+                nuevas herramientas para mejorar
+                la administración de pequeños negocios.
+            </p>
+
+        </aside>
+
+
+    </main>
+
+
+    <!-- PIE DE PAGINA -->
+
+    <footer>
+
+        <p>
+            <strong>
+                Alexandra Esthefanía Alvarado Zapata
+            </strong>
+        </p>
+
+        <p>
+            Desarrollo de Aplicaciones Web
+        </p>
+
+        <p>
+            Proyecto Académico | 2026
+        </p>
+
+    </footer>
 
 </body>
 </html>
